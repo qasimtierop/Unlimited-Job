@@ -11,9 +11,11 @@ The lift does not stop at the ground floor. Beneath Tokyo lies another city, and
 ## Features
 
 * 9 story chapters, each with its own monster and its own rule to survive
-* Real 3D horror characters: the Churail, the Grin, the Antlered One, the Grinder and more
+* Three horrors: the Churail in her white hospital dress, the Mimic who borrows Nora's voice, and the Collector, Maut ka Farishta
+* The world is dark. Your torch is the only light, and running is loud: she hears it from anywhere
 * Phone calls from Nora that slowly stop sounding like Nora
 * Lights out scares, footsteps behind you, whispers and illusions
+* Two knocks rule, lights out rule, do not look rule: every chapter has its own way to survive
 * Works on PC and on phones (landscape), Low to Ultra graphics
 
 ## Play

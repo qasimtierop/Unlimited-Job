@@ -87200,23 +87200,23 @@ Thank you for remembering their names.`),
       17: [],
       18: [],
       0: ["ghosta", "churail"],
-      1: ["zombie", "churail"],
-      3: ["smily", "churail"],
+      1: ["ghosta", "churail"],
+      3: ["churail"],
       5: ["churail"],
-      8: ["wendigo", "reaper", "churail"],
-      12: ["possessed", "churail"],
-      13: ["slasher", "churail"],
-      15: ["nightmare"],
+      8: ["churail", "reaper"],
+      12: ["ghosta", "churail"],
+      13: ["reaper", "churail"],
+      15: ["reaper", "churail"],
     },
     yp = {
-      0: ["The Pale Woman", "She follows light. Switch it off and keep moving.", "Torch band karke aage niklo."],
-      1: ["The Clock Eater", "He hears running. Crouch or hide in a blue locker.", "Jhuk kar chalo. Neelay locker mein chhupo."],
-      3: ["The Grin", "He is deaf. He hunts only with his eyes. Keep a desk between you and crouch.", "Usay sunai nahi deta, sirf aankhon se dhoondta hai. Desk ke peechay jhuk jao."],
-      5: ["Churail", "When the street lights die, stand still. Walk only in the light.", "Batti bujhe to bilkul ruk jao. Sirf roshni mein chalo."],
-      8: ["The Antlered One", "He freezes under the flashlight. Back away.", "Us par torch daalo aur peechay hato."],
-      12: ["The Borrowed Voice", "She cannot hear footsteps, but she sees any light. Torch off, use cover.", "Usay qadmon ki awaaz nahi aati, magar roshni dekh leti hai. Torch band, deewar ki aar lo."],
-      13: ["The Grinder", "He is half blind. When he stops to listen, freeze. Move only while he grinds.", "Usay kam dikhta hai. Jab woh ruk kar sune, hilna mat. Sirf jab woh pees raha ho tab chalo."],
-      15: ["Ren Arai", "Stand on the brass circle. When he bows, dodge sideways.", "Peelay dairay mein kharay ho. Jab woh jhukay, side par bhaago."],
+      0: ["The Mimic", "She follows light and noise. Torch off, walk slowly.", "Woh roshni aur awaaz ke peechay aati hai. Torch band, aahista chalo."],
+      1: ["The Mimic", "She hears running from anywhere. Crouch, or hide in a blue locker.", "Bhaagne ki awaaz woh kahin se bhi sun leti hai. Jhuko, ya neelay locker mein chhupo."],
+      3: ["The Churail", "She hunts with her eyes, and she hears running. Keep a desk between you and crouch.", "Woh aankhon se dhoondti hai aur bhaagna sun leti hai. Desk ki aar mein jhuk jao."],
+      5: ["The Churail", "When the street lights die, stand still. Walk only in the light.", "Batti bujhe to bilkul ruk jao. Sirf roshni mein chalo."],
+      8: ["The Churail", "She freezes under your torch. Keep it on her and back away.", "Torch ki roshni mein woh jam jati hai. Roshni us par rakho aur peechay hato."],
+      12: ["The Mimic", "She wears Nora's voice. She sees any light and hears running. Torch off, use cover.", "Woh Nora ki awaaz mein bolti hai. Roshni dekh leti hai aur bhaagna sun leti hai. Torch band, aar lo."],
+      13: ["The Collector", "Maut ka Farishta is half blind. When he stops to listen, freeze. Move only while the wheel grinds.", "Maut ka Farishta kam dekhta hai. Jab woh ruk kar sune, hilna mat. Sirf jab pahiya chale tab chalo."],
+      15: ["The Collector", "Stand on the brass circle. When he bows, dodge sideways.", "Peelay dairay mein kharay ho. Jab woh jhukay, side par bhaago."],
     },
     Aq = {
       17: [
@@ -87344,7 +87344,9 @@ When we were little, Nora would knock twice on my door. One knock back meant I w
           `LEAVE REQUEST    DENIED
 Reason    My daughter is in hospital.
 
-The first worker built a city below ours to steal one day with her. The Master kept on taking days, even after she was gone.`,
+Ren built a city below ours to steal one more day with his daughter, Emi. She died anyway. She still walks these floors in her white hospital dress: the Churail. Ren never stopped taking days. Now he wears black and collects the rest of us. They call him Maut ka Farishta.
+
+The other one, the one in black who borrows voices, was the first sister who came looking for her brother.`,
           "name",
         ],
         ["exit", "Reach the metro entrance beyond the cars", "Gaariyon se aage metro tak jao"],
@@ -87536,6 +87538,7 @@ The first worker built a city below ours to steal one day with her. The Master k
       Nq(),
       init18(e),
       init23(e),
+      init26(e),
       T.onBed)
     )
       return rq();
@@ -88003,11 +88006,11 @@ The first worker built a city below ours to steal one day with her. The Master k
       c = T.nightmare ? 1.19 : 1,
       d = n && o < (r.crouch ? 3.79 : 7.82) * l * c,
       u = T.flash && n && o < 12,
-      f = T.moving && !r.crouch && o < (T.rushing ? 10.86 : 3.42);
+      f = T.moving && !r.crouch && o < (T.rushing ? 26 : 3.6);
     let p = a === 1 ? f || (o < 2.34 && n) : a === 0 ? u || T.rushing || o < 1.8 : d || f || u,
       m = a === 8 && u && Bq(r, i) > 0.846 && Math.abs(r.pitch) < 39;
-    a === 3 && (p = d || (o < 1.6 && n));
-    a === 12 && (p = u || (n && o < 2.3) || (T.rushing && o < 3));
+    a === 3 && (p = d || (o < 1.6 && n) || (T.rushing && T.moving && o < 26));
+    a === 12 && (p = u || (n && o < 2.3) || (T.rushing && T.moving && o < 26));
     if (a === 0 && s.disabled) {
       if (!T.done.includes("iris")) return;
       ((s.disabled = !1), (t.danger = 5), P3(-0.4, 0.75, 1, 0.5));
@@ -88148,10 +88151,10 @@ The first worker built a city below ours to steal one day with her. The Master k
       (t.dive = 0));
     const a = Math.atan2(t.x - i.x, i.z - t.z) / Ge,
       n = a * Ge,
-      o = { 0: 1.62, 1: 1.55, 3: 1.02, 5: 1.5, 8: 1.5, 12: 1.45, 13: 1.62, 15: 2.2 }[T.n],
-      l = { 0: 0.531, 5: 0.5, 8: 1.4, 13: 0.85, 15: 1.9, 3: 1.22, 12: 0.75 }[T.n] || 0.784,
+      o = { 0: 1.62, 1: 1.62, 3: 1.5, 5: 1.5, 8: 1.5, 12: 1.62, 13: 1.95, 15: 1.95 }[T.n],
+      l = { 0: 0.531, 1: 0.531, 5: 0.5, 8: 0.5, 13: 1.35, 15: 1.35, 3: 0.5, 12: 0.531 }[T.n] || 0.6,
       c = { ...i, yaw: a + Math.atan2(Math.sin((i.yaw - a) * Ge), Math.cos((i.yaw - a) * Ge)) / Ge };
-    (T.n === 15 && va(t, "roar"),
+    (T.n === 15 && va(t, "roar"), T.flash = !1,
       Uv(q, li() % 3, 0.89 + li() * 0.027),
       q.tone(132, 0.962, 0.344, "triangle", "fx", 0, 0, 30),
       ma(
@@ -88186,6 +88189,7 @@ The first worker built a city below ours to steal one day with her. The Master k
   function zq(e) {
     tick18(e);
     tick23(e);
+    tick26(e);
     const t = be;
     if (
       ((t.age += e),
@@ -88272,6 +88276,7 @@ The first worker built a city below ours to steal one day with her. The Master k
             mp(),
             Pp(0),
             ni(),
+            lift26(),
             q.tone(76, 6, 0.152, "sine", "fx", 0, 0, 32));
         },
       ));
@@ -89528,8 +89533,9 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     if (e === 18 && S18.wake)
       return [
         ["lift", "Walk into the lift", "Lift ke andar jao"],
-        ["stop", "Press B9", "B9 dabao"],
+        ["stop", "The lift is going down", "Lift neeche ja rahi hai"],
       ];
+    if (e === 18) return [Aq[18][0], ["stop", "The lift will not stop", "Lift ruk nahi rahi"]];
     if (e === 0) return [Aq[0][0], ["exit", "Find the way out", "Bahar ka rasta dhoondo"]];
     if (e === 5)
       return [["exit", S18.rule5 ? "Walk only in the light. Reach the lift." : "Reach the lift at the end of the street", S18.rule5 ? "Sirf roshni mein chalo. Lift tak pohncho." : "Sarak ke aakhir wali lift tak jao"]];
@@ -89688,7 +89694,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         T.view.x += T.opts.shake ? 0.006 * Math.sin(n * 37) : 0;
         const f = Math.min(9, 1 + Math.floor(_e(n, 0.8, 7.2) * 8.99));
         zr("LIFT B   /   DESCENDING", "B" + f + "   \u25BE");
-        T.red = n > 4 && n < 5.2 ? 0.45 * (Math.sin(n * 40) > 0 ? 1 : 0) : 0.06;
+        T.red = n > 4 && n < 5.2 ? 0.06 + 0.3 * Math.sin(((n - 4) / 1.2) * Math.PI) : 0.06;
         for (const c of [1.6, 3.1, 4.4, 6.0]) tick(n, c, () => q.effect("door", Math.sin(c * 9) * 0.5, 0.35));
         tick(n, 4.3, () => say19("Your shift has started.", "Tumhari shift shuru ho chuki hai.", 2.6));
         tick(n, 7.6, () => q.tone(880, 0.5, 0.12, "sine", "fx", 0, 0, 870));
@@ -89868,7 +89874,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         q.tone(2400, 0.9, 0.02, "noise", "fx", 0, 0, 1200);
         s.count < 2 && Ts(Oe("The lights are failing...", "Battiyan bujh rahi hain..."), 1);
       }
-      if (s.warned) ((s.flick += dt), dark19(Math.sin(s.flick * 38) > 0.2 ? 0.55 : 0, 0.03));
+      if (s.warned && !s.fade) ((s.fade = 1), dark19(0.55, 0.9));
       if (s.t <= 0) {
         s.ph = "dark";
         s.t = (T.nightmare ? 3.2 : 2.5) + Math.random() * 1.4;
@@ -89892,6 +89898,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         s.ph = "light";
         s.t = 4.2 + Math.random() * 2.2 - (T.nightmare ? 1 : 0);
         s.warned = 0;
+        s.fade = 0;
         s.flick = 0;
         dark19(0, 0.12);
         q.effect("flash", 0, 0.6);
@@ -90174,7 +90181,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
   const CALL23 = {
     0: [
       ["Adam? It's me. They moved me to a room with no windows. Are you at work already?", "Adam? Main hoon. Mujhe aik baghair khirki wale kamre mein shift kar diya. Kya tum kaam par ho?"],
-      ["Remember when we were kids? Two knocks meant: I'm still awake. I'm still awake, bhai.", "Yaad hai bachpan mein? Do dastak ka matlab tha: main abhi jaag rahi hoon. Main jaag rahi hoon, bhai."],
+      ["Remember when we were kids? Two knocks meant: I'm still awake. I'm still awake, Adam.", "Yaad hai bachpan mein? Do dastak ka matlab tha: main abhi jaag rahi hoon. Main jaag rahi hoon, bhai."],
       ["...she won't be, for long...", "...zyada der nahi jaagegi...", "demon"],
     ],
     18: null,
@@ -90188,6 +90195,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       ["The clocks in my ward stopped at three seventeen. The nurses are not moving. Adam, they are just standing there.", "Mere ward ki ghariyan teen bajke satrah par ruk gayi hain. Nurses hil nahi rahi. Bas khari hain."],
       ["One of them is looking at me. She has been smiling for an hour.", "Un mein se aik mujhe dekh rahi hai. Aik ghante se muskura rahi hai."],
       ["If anyone knocks three times, don't answer. Promise me.", "Agar koi teen dafa dastak de, jawab mat dena. Wada karo."],
+      ["And Adam... if I ever call you and my voice sounds slow, that isn't me.", "Aur Adam... agar kabhi main call karun aur meri awaaz dheemi lage, to woh main nahi hoon."],
     ],
     8: [
       ["There is a train under my bed, Adam. Every night it comes a little closer.", "Mere bistar ke neeche train hai, Adam. Har raat thora aur qareeb aati hai."],
@@ -90200,7 +90208,8 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     ],
     13: [
       ["Something keeps winding me back. I wake up at three seventeen. Same second. Same nurse. Same smile.", "Koi mujhe baar baar peechay ghuma raha hai. Main teen bajke satrah par uthti hoon. Wohi second. Wohi nurse. Wohi muskurahat."],
-      ["Please stop it, Adam. Please make it stop.", "Isay roko, Adam. Please isay rok do."],
+      ["There is a tall man in black at the end of my bed. He has no face. Only a skull. He says he is your boss.", "Mere bistar ke paas kaale kapron mein aik lamba aadmi khara hai. Chehra nahi, sirf khopri. Kehta hai woh tumhara boss hai."],
+      ["Please make it stop, Adam.", "Isay rok do, Adam."],
     ],
   };
   /* ---------- the director: something happens, often ---------- */
@@ -90316,8 +90325,8 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
         }
         if (shown && age > 3.25) {
           hide23();
-          dark19(0.95, 0.02);
-          setTimeout(() => dark19(0, 0.12), 140);
+          dark19(0.9, 0.08);
+          setTimeout(() => dark19(0, 0.5), 220);
           D.ev = null;
         }
       };
@@ -90439,7 +90448,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     const L = (be.L23 = { s, ph: "wait", t: 0, k: 0, knock: [], last: 0, lastAt: -99, look: 0, warned: 0, dead: 0, cyc: 0 });
     dark19(0, 0);
     if (!e.position) {
-      s === 2 && Object.assign(p, { x: 3.3, z: 1.1, yaw: -100, pitch: -6 });
+      if (s === 2) { const o = G3(2.9, 1.0, 0.36); Object.assign(p, { x: o.x, z: o.z, yaw: -100, pitch: -6 }); }
       if (s === 3) { const o = G3(-1.6, -2.4, 0.3); Object.assign(p, { x: o.x, z: o.z, yaw: 178, pitch: -8 }); }
       T.view = { ...T.view, x: p.x, z: p.z, yaw: p.yaw, pitch: p.pitch };
     }
@@ -90538,7 +90547,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     const L = be.L23;
     L.dead = 1;
     q.effect("door");
-    s === 2 && voice23("Bhai?", "Bhai?", "nora", 1.4);
+    s === 2 && voice23("Adam?", "Bhai?", "nora", 1.4);
     s === 3 && (q.tone(60, 2, 0.3, "sine", "fx", 0, 0, 30), Qs(0, 0.8, 3));
     const v0 = { ...T.view };
     ma(
@@ -90632,6 +90641,11 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       p = T.player,
       c = be.c23;
     if (!L || L.dead || T.mode !== "play") return;
+    if (!T.hidden && !Ks(T, p.x, p.z)) {
+      const o = G3(p.x, p.z, 0.36);
+      p.x = o.x;
+      p.z = o.z;
+    }
     L.t -= dt;
     if (L.s === 1) {
       if (L.ph === "ring") {
@@ -90651,7 +90665,7 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
           L.k++;
           const fakes = [
             ["Adam, it's me! Open the door!", "Adam, main hoon! Darwaza kholo!"],
-            ["Bhai, please, it's cold out here.", "Bhai, please, bahar bohat thand hai."],
+            ["Adam, please, it's cold out here.", "Bhai, please, bahar bohat thand hai."],
             ["Why won't you let me in?", "Mujhe andar kyun nahi aane dete?"],
           ];
           const f = fakes[(L.k - 1) % fakes.length];
@@ -90666,9 +90680,10 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
       if (L.ph === "on") {
         if (L.t <= 0) ((L.ph = "warn"), (L.t = 0.9), q.tone(118, 0.9, 0.05, "sawtooth", "fx", 0, 0, 122));
       } else if (L.ph === "warn") {
-        dark19(Math.random() < 0.5 ? 0.85 : 0, 0.03);
+        L.fade || ((L.fade = 1), dark19(0.55, 0.85));
         if (L.t <= 0) {
           L.ph = "dark";
+          L.fade = 0;
           L.t = 1.7 + Math.random() * 0.6;
           dark19(0.985, 0.05);
           q.tone(50, 1.6, 0.16, "sine", "fx", 0, 0, 30);
@@ -90765,6 +90780,87 @@ Substitute   Nora Mercer \xB7 Ward 319`) + Ne("Signing out transfers the rest of
     el.onclick = fin;
     step();
   }
+
+  /* ================= V26: three monsters, darkness and torch, she hears you ================= */
+  // Darkness per room: 0 = normal, 1 = full power cut (only your torch lights the world)
+  const OUT26 = { 17: 0.3, 18: 0.45, 0: 0.55, 3: 0.86, 1: 0.82, 8: 0.86, 12: 0.62, 13: 0.8, 15: 0.55 };
+  const TORCH26 = [3, 1, 8, 13, 15];
+  function init26(e) {
+    const n = T.n;
+    if (n !== 5) T.outage = inLoop23() ? (S18.loop === 2 ? 0.5 : 0.7) : OUT26[n] || 0;
+    if (!e.position) T.flash = TORCH26.includes(n) || (inLoop23() && S18.loop !== 2);
+    be.n26 = { heard: 0, last: -99, tip: 0 };
+    noise26(0);
+  }
+  /* ---------- noise meter: walking is quiet, running is loud, crouching is silent ---------- */
+  function noise26(v) {
+    let d = pe("noise26");
+    if (!d) {
+      const s = document.createElement("style");
+      s.textContent =
+        "#noise26{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:flex-end;gap:4px;padding:6px 10px;border-radius:14px;background:#0008;pointer-events:none;opacity:0;transition:opacity .4s}" +
+        "#noise26.on{opacity:1}#noise26 i{display:block;width:5px;border-radius:2px;background:#ffffff30}#noise26 i.l{background:#e9d7c2}#noise26 i.h{background:#e0402e}" +
+        "#noise26 b{font:600 9px/1 Mono,monospace;letter-spacing:.18em;color:#e9d7c2;margin-right:6px;opacity:.75;align-self:center}";
+      document.head.appendChild(s);
+      d = document.createElement("div");
+      d.id = "noise26";
+      d.innerHTML = "<b>" + Oe("NOISE", "AWAAZ") + "</b>" + [6, 10, 14, 18, 22].map((h) => '<i style="height:' + h + 'px"></i>').join("");
+      document.body.appendChild(d);
+    }
+    const lv = v <= 0 ? 0 : v < 1 ? 1 : v < 4 ? 2 : 5;
+    [...d.querySelectorAll("i")].forEach((x, k) => (x.className = k < lv ? (lv >= 5 ? "h" : "l") : ""));
+  }
+  function tick26(dt) {
+    const N = be.n26,
+      h = be.h,
+      p = T.player;
+    if (!N) return;
+    noise26(T.noise || 0);
+    if (!h || !h.actor || T.n === 5 || T.n === 15) return;
+    // she heard you from far away: tell the player once in a while
+    const far = et(h, p) > 9;
+    if (h.state === "pursuit" && T.rushing && far && T.time - N.last > 18) {
+      N.last = T.time;
+      q.effect("breath", pan23(h.x, h.z), 1);
+      q.tone(150, 0.9, 0.12, "sawtooth", "fx", pan23(h.x, h.z), 0, 70);
+      vig23(0.55);
+      sched18(0.4, () => voice23(N.heard++ ? "She is coming." : "She heard you.", N.heard > 1 ? "Woh aa rahi hai." : "Usne tumhari awaaz sun li.", "whisper", 1.8));
+      N.tip++ < 1 && sched18(2.4, () => Ts(Oe("Running is loud. She hears it from anywhere. Crouch or hide.", "Bhaagne ki awaaz woh kahin se bhi sun leti hai. Jhuko ya chhup jao."), 3.6));
+    }
+  }
+  /* ---------- the lift just keeps going down ---------- */
+  function lift26() {
+    const my = be;
+    setTimeout(() => {
+      if (be !== my || T.n !== 18) return;
+      if (T.mode !== "play") return lift26();
+      const s = T.tasks.find((x) => x.id === "stop");
+      if (!s || T.done.includes("stop")) return;
+      S18.wake ? ride19(s) : Wq(s);
+    }, 1500);
+  }
+  setInterval(() => {
+    const d = pe("noise26");
+    d && d.classList.toggle("on", T.mode === "play" && !!T.inGame && !T.hidden && !!be.h && T.n !== 5 && T.n !== 15);
+  }, 250);
+  /* ---------- the dark: everything outside your torch beam falls into black ---------- */
+  const DARKV26 = { 0: 0.62, 1: 0.8, 3: 0.86, 8: 0.86, 12: 0.7, 13: 0.84, 15: 0.6, 17: 0.55, 18: 0.4 };
+  setInterval(() => {
+    let d = pe("dark26");
+    if (!d) {
+      d = document.createElement("div");
+      d.id = "dark26";
+      d.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .5s,background .35s";
+      document.body.appendChild(d);
+    }
+    const n = T.n,
+      on = T.inGame && (T.mode === "play" || T.mode === "modal") && !T.hidden,
+      k = on ? (inLoop23() ? (S18.loop === 2 ? 0 : 0.72) : DARKV26[n] || 0) : 0;
+    d.style.opacity = k;
+    d.style.background = T.flash
+      ? "radial-gradient(ellipse 34% 40% at 50% 54%, rgba(0,0,0,0) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,.93) 100%)"
+      : "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,0,0,.55) 0%, rgba(0,0,0,.95) 100%)";
+  }, 120);
 
   (hp(), zi());
 })();
