@@ -762,3 +762,7 @@ ljspeech.txt
 See: https://brycebeattie.com/files/tts/
 
 US English female voice. Single speaker. Trained from scratch for 1000 epochs on medium quality settings using the LJ Speech dataset. I reencoded the recordings to a bit rate of 22500 Hz so it would match other voices released for Piper TTS.
+
+
+Horror sound recordings (all CC0, from freesound.org, edited and layered by Tierop Digital):
+breathing by nickrave, Kuroseishin and kd_jack; footsteps by users of sounds 155858 and 198962; doors and creaks by E-Audio, Bratok999, UncleSigmund and stijnjobse; knock by FreqMan; laugh 164243; crying 151080 and 167077; animal cries 233151, 260640, 133047, 146972 and 75162; wind 117773; bells 48298.
